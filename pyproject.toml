@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "facts-explorer"
+version = "0.0.0"
+description = "Local Streamlit app to explore FACTS sea-level projection output"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "streamlit==1.64.0",
+    "altair==6.3.0",
+    "xarray==2025.12.0",
+    "netCDF4==1.7.4",
+    "numpy==1.26.4",
+    "pandas==2.3.3",
+    "openpyxl==3.1.5",
+    "pyyaml==6.0.3",
+    "vl-convert-python==1.9.0.post1",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+facts-explorer = "facts_explorer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+facts_explorer = ["data/**", "views/*.py"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+# netCDF4 1.7.4 wheels warn about the numpy 1.26.4 ndarray size on import; harmless
+filterwarnings = ["ignore:numpy.ndarray size changed:RuntimeWarning"]

@@ -49,7 +49,7 @@ def lines_chart(frame: pd.DataFrame, colors: dict[str, str], x_range: tuple[int,
     color_scale = alt.Scale(domain=names, range=[colors[e] for e in lines["experiment"]])
     color = alt.Color("line:N", scale=color_scale,
                       legend=alt.Legend(title=None, orient="top-left", labelLimit=0, symbolType="stroke",
-                                        symbolStrokeWidth=2, fillColor="white", padding=4))
+                                        symbolStrokeWidth=2, fillColor="white", labelColor="black", padding=4))
     area = alt.Chart(data).mark_area(clip=True, tooltip=False).encode(
         x=x, y=alt.Y("lo:Q", title=title, scale=y_scale), y2="hi:Q", detail="line:N",
         fill=alt.Fill("shade:N", scale=None), opacity=alt.value(0.2))
@@ -191,7 +191,8 @@ def map_chart(frame_for_year: pd.DataFrame, domain: tuple[float, float, str], ex
                         legend=alt.Legend(title=f"{name} sea-level change ({units})", orient=orient,
                                           direction="horizontal",
                                           gradientLength=length, gradientThickness=thickness, labelFontSize=label,
-                                          titleFontSize=title_size, titleLimit=0, fillColor="white", padding=8)),  # 0: whole title
+                                          titleFontSize=title_size, titleLimit=0, fillColor="white", labelColor="black",
+                                          titleColor="black", padding=8)),  # 0: whole title
         stroke=alt.condition(station, alt.value("black"), alt.value("white")),
         strokeWidth=alt.condition(station, alt.value(2.5), alt.value(1)),
         tooltip=[alt.Tooltip("name:N", title="Location"), alt.Tooltip("location_id:Q", title="ID", format="d"),

@@ -233,6 +233,7 @@ def test_map_chart_layers_projection_and_fixed_size():
     assert station["select"]["fields"] == ["location_id"] and station["select"]["on"] == "click"
     assert zoom["select"]["type"] == "interval" and zoom["bind"] == "scales" and zoom["select"]["zoom"] == "wheel!"
     assert dots["encoding"]["color"]["legend"]["orient"] == "bottom-right"  # inside the map, as in the NASA tool
+    assert dots["encoding"]["color"]["legend"]["labelColor"] == dots["encoding"]["color"]["legend"]["titleColor"] == "black"
     assert dots["encoding"]["longitude"]["field"] == "lon" and dots["encoding"]["latitude"]["field"] == "lat"
     assert '"url"' not in json.dumps(spec) and len(spec["datasets"][dots["data"]["name"]]) == 3
 

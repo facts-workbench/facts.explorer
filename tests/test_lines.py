@@ -170,6 +170,7 @@ def test_lines_chart_colours_by_experiment_and_styles_by_component_like_bokeh(tm
     assert line["encoding"]["x"]["scale"]["domain"] == [2020, 2100]
     assert line["encoding"]["y"]["scale"] == {"domain": [0, 500]}
     assert line["encoding"]["color"]["legend"]["orient"] == "top-left"
+    assert line["encoding"]["color"]["legend"]["labelColor"] == "black"  # white box: the dark theme's text is light
     assert spec["title"] == "Interactive sea-level projections"
 
 
